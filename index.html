@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Saving</title>
+<title>حصالة البيت</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#0f4f45">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef4f1;--card:#fff;--ink:#12332f;--mute:#5f7a75;--teal:#0f6b5c;--gold:#e0a526;--red:#c93c4a;--line:#d5e3de}
@@ -128,6 +132,7 @@ if(b.dataset.add){const n=(prompt('اسم البند الجديد')||'').trim();
 if(b.id=='add'){const n=$('nn').value.trim();if(!n)return alert('اكتب اسم البند');S.items.push(item('x'+Date.now(),n,$('nt').value));save();render()}
 if(b.id=='bk'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='hassala-backup-'+ym(new Date())+'.json';a.click()}});
 render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
